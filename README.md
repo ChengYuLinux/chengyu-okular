@@ -1,3 +1,7 @@
+# Chengyu Document Viewer
+
+澄屿文档查看器 · ChengYuLinux maintains this fork of [KDE okular](https://github.com/KDE/okular) from upstream tag `v26.08.3`. See the repository license files and upstream documentation below.
+
 # Okular – Universal Document Viewer
 
 Okular can view and annotate documents of various formats, including PDF, Postscript, Comic Book, and various image formats.

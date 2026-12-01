@@ -6406,3 +6406,7 @@ msgstr "隱藏歡迎畫面"
 #~ msgstr ""
 #~ "按一下以使用目前的選擇工具\n"
 #~ "按下箭頭以選擇其它的選擇工具"
+
+#: aboutdata.h
+msgid "Chengyu Document Viewer"
+msgstr "澄嶼文件檢視器"

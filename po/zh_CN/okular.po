@@ -6010,3 +6010,7 @@ msgstr "忘记所有"
 #, kde-format
 msgid "Hide welcome screen"
 msgstr "隐藏欢迎屏幕"
+
+#: aboutdata.h
+msgid "Chengyu Document Viewer"
+msgstr "澄屿文档查看器"

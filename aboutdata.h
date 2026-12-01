@@ -16,7 +16,7 @@
 inline KAboutData okularAboutData()
 {
     KAboutData about(QStringLiteral("okular"),
-                     i18n("Okular"),
+                     i18n("Chengyu Document Viewer"),
                      QStringLiteral(OKULAR_VERSION_STRING),
                      i18n("Okular, a universal document viewer"),
                      KAboutLicense::GPL,
