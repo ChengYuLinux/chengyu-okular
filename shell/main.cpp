@@ -75,6 +75,9 @@ int main(int argc, char **argv)
     QCoreApplication::setAttribute(Qt::AA_CompressTabletEvents);
 
     QApplication app(argc, argv);
+    if (qEnvironmentVariableIntValue("CHENGYU_SESSION") == 1) {
+        app.setStyle(QStringLiteral("ChengyuSuite"));
+    }
 
     /**
      * Install event filter to handle macOS file opening.
