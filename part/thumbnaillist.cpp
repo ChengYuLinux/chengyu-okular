@@ -15,6 +15,7 @@
 #include <QScrollBar>
 #include <QSizePolicy>
 #include <QStyle>
+#include <QStyleOptionViewItem>
 #include <QTimer>
 #include <QVBoxLayout>
 
@@ -245,6 +246,12 @@ void ThumbnailListPrivate::paintEvent(QPaintEvent *e)
     }
 }
 
+static bool usesChengyuSidebar(const QWidget *widget)
+{
+    static const bool chengyuSession = qEnvironmentVariableIntValue("CHENGYU_SESSION") == 1;
+    return chengyuSession && widget->style()->objectName() == u"chengyusuite";
+}
+
 /** ThumbnailList implementation **/
 
 ThumbnailList::ThumbnailList(QWidget *parent, Okular::Document *document)
@@ -266,6 +273,9 @@ ThumbnailList::ThumbnailList(QWidget *parent, Okular::Document *document)
     widget()->setFocusPolicy(Qt::ClickFocus);
     widget()->show();
     widget()->setBackgroundRole(QPalette::Base);
+    if (usesChengyuSidebar(this)) {
+        widget()->setAutoFillBackground(false);
+    }
 
     connect(verticalScrollBar(), &QScrollBar::valueChanged, d, &ThumbnailListPrivate::slotRequestVisiblePixmaps);
 }
@@ -938,8 +948,18 @@ void ThumbnailWidget::paint(QPainter &p, const QRect _clipRect)
     const QPalette pal = m_parent->palette();
 
     // draw the bottom label + highlight mark
-    const QColor fillColor = m_selected ? pal.color(QPalette::Active, QPalette::Highlight) : pal.color(QPalette::Active, QPalette::Base);
-    p.fillRect(clipRect, fillColor);
+    const auto *style = m_parent->style();
+    if (usesChengyuSidebar(m_parent)) {
+        if (m_selected) {
+            QStyleOptionViewItem option;
+            option.initFrom(m_parent);
+            option.rect = QRect(0, 0, itemWidth, heightHint());
+            option.state |= QStyle::State_Selected;
+            style->drawPrimitive(QStyle::PE_PanelItemViewItem, &option, &p, m_parent);
+        }
+    } else {
+        p.fillRect(clipRect, pal.color(QPalette::Active, m_selected ? QPalette::Highlight : QPalette::Base));
+    }
     p.setPen(m_selected ? pal.color(QPalette::Active, QPalette::HighlightedText) : pal.color(QPalette::Active, QPalette::Text));
     p.drawText(0, m_pixmapHeight + (m_margin - 3), itemWidth, m_labelHeight, Qt::AlignCenter, QString::number(m_labelNumber));
 
