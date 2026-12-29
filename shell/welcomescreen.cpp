@@ -137,7 +137,7 @@ WelcomeScreen::WelcomeScreen(QWidget *parent)
     m_noRecentsLabel->setText(i18nc("on welcome screen", "No recent documents"));
     // Match opacity of QML placeholder label component
     auto *effect = new QGraphicsOpacityEffect(m_noRecentsLabel);
-    effect->setOpacity(0.5);
+    effect->setOpacity(qEnvironmentVariableIntValue("CHENGYU_SESSION") == 1 ? 0.85 : 0.5);
     m_noRecentsLabel->setGraphicsEffect(effect);
 
     connect(forgetAllButton, &QToolButton::clicked, this, &WelcomeScreen::forgetAllRecents);
